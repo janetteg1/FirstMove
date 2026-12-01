@@ -16,6 +16,7 @@
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f131a);--panel:light-dark(#f4f6f9,#171c25);--line:light-dark(#dde2ea,#2b3242);--ink:light-dark(#111722,#e8ecf2);--mute:light-dark(#566072,#9ba5b6);--red:light-dark(#c8102e,#ff6478);--redbg:light-dark(#fbe7ea,#3a1820);--blue:light-dark(#1b3f8f,#8aa9ff);--bluebg:light-dark(#e6ecf8,#1c2640);--ok:light-dark(#0f7656,#4fd1a5);--okbg:light-dark(#e2f4ec,#15322a);--warn:light-dark(#9a5700,#f0b45a);--chat:light-dark(#e4f6d8,#1d3a29);--screen:light-dark(#f2efe9,#0b0e13)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.55 'Red Hat Text',Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:'Red Hat Display',Arial,sans-serif;margin:0;line-height:1.1;letter-spacing:-.01em}
@@ -154,6 +155,28 @@ button:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 .casebar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:8px 12px;font-size:14px;font-weight:600}
 .casebar .lk{margin-left:auto}
 @media(prefers-reduced-motion:reduce){.dcard.flash{animation:none;outline:3px solid var(--red)}}
+.khead{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:flex-end;justify-content:space-between;margin-top:20px}
+.ktitle{font-size:clamp(24px,2.6vw,32px);font-weight:800;max-width:30ch;text-wrap:balance;margin-bottom:6px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.segb{min-height:44px;padding:8px 14px;border:0;background:var(--bg);color:var(--ink);font-weight:600;font-size:15px}
+.segb[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.ktiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px;margin-top:18px}
+.ktile{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-direction:column;gap:2px}
+.ktile .kn{font-size:14px;color:var(--mute)}
+.ktile .kv{font:800 30px/1.15 'Red Hat Display',Arial,sans-serif;font-variant-numeric:tabular-nums}
+.ktile .kg{font-size:13px;color:var(--mute)}
+.stt2{font-size:13px;font-weight:700}
+.stt2.ok{color:var(--ok)}.stt2.risk{color:var(--warn)}.stt2.bad{color:var(--red)}
+.kcharts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.kcharts .pane{margin-bottom:0}
+@media(max-width:860px){.kcharts{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:260px;margin-top:8px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+svg .ax{font:12px 'Red Hat Text',Arial,sans-serif;fill:var(--mute)}
+svg .vl{font:700 13px 'Red Hat Text',Arial,sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.gov{margin-top:20px}
+.gov ul{padding-left:20px;font-size:15px}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .tbl{overflow-x:auto}
 table{width:100%;border-collapse:collapse;font-size:14px}
 th{text-align:left;color:var(--mute);font-weight:600;padding:6px 8px;border-bottom:1px solid var(--line)}
@@ -184,12 +207,13 @@ td.id{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 <div class="head">
 <div>
 <h1>FirstMove: recovery before the complaint</h1>
-<p class="sub">One system, two perspectives. Passenger view shows what the traveller gets in chat and on their personal dashboard. MAG Ops view shows how the disruption is detected, decided and tracked. Both views share the same live data.</p>
+<p class="sub">One system, three views. Passenger view: what the traveller gets in chat and on their personal dashboard. MAG Ops view: how a disruption is detected, decided and tracked. KPI dashboard: whether it is working, and who owns what. All three share the same live data.</p>
 </div>
 </div>
 <div class="tabs" role="tablist" aria-label="Perspective">
 <button class="tab" role="tab" data-v="passenger">Passenger view</button>
 <button class="tab" role="tab" data-v="ops">MAG Ops view</button>
+<button class="tab" role="tab" data-v="kpi">KPI dashboard</button>
 </div>
 <div class="chips" id="chips" role="group" aria-label="Disruption scenarios"></div>
 
@@ -254,6 +278,29 @@ td.id{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
 </div>
 </div>
 </div>
+</section>
+<section class="view" id="v-kpi" hidden>
+<div class="khead">
+<div><h2 class="ktitle">Week 12: 74% of disrupted passengers heard from MAG before they complained, above the 70% target</h2>
+<p class="lab">KUL hub pilot (baggage and long delays) · weeks 5–12 · refreshed every 15 minutes · sample data; the three live counters update from the demo</p></div>
+<div class="seg" role="group" aria-label="Period"><button class="segb" data-p="pilot" aria-pressed="true">Pilot to date</button><button class="segb" data-p="w4" aria-pressed="false">Last 4 weeks</button></div>
+</div>
+<div class="ktiles" id="ktiles"></div>
+<div class="kcharts">
+<div class="pane"><h2>Proactive recovery rate by week</h2><p class="lab">Disrupted passengers contacted before any complaint · shaded weeks are the pilot</p><div class="fig"><svg id="c1" role="img" aria-label="Proactive recovery rate rising from 38% in week 5 to 74% in week 12, passing the 70% target in week 10"></svg></div></div>
+<div class="pane"><h2>Complaints per 1,000 disrupted passengers</h2><p class="lab">Grey: before the pilot · blue: pilot weeks · dashed line: pre-pilot average</p><div class="fig"><svg id="c2" role="img" aria-label="Complaints per 1,000 disrupted passengers falling from about 96 before the pilot to 58 in week 12"></svg></div></div>
+</div>
+<div class="kcharts">
+<div class="pane"><h2>Accountability by owner</h2><div class="tbl"><table class="stack"><thead><tr><th>Owner</th><th>Open</th><th>Overdue</th><th>Median time to close</th><th>Deadlines met</th></tr></thead><tbody id="owners"></tbody></table></div></div>
+<div class="pane"><h2>Fix Loop problem tickets</h2><div class="tbl"><table class="stack"><thead><tr><th>Ticket</th><th>Root cause</th><th>Owner</th><th>Status</th><th>Cases since fix</th></tr></thead><tbody id="tickets"></tbody></table></div></div>
+</div>
+<div class="pane gov"><h2>Governance: who looks at this, and when</h2>
+<ul>
+<li><b>Weekly:</b> Group Customer Experience reviews this dashboard and opens Problem Tickets for any new cluster.</li>
+<li><b>Monthly:</b> Fix Loop review chaired by the COO. Each owner reports progress; overdue tickets escalate automatically.</li>
+<li><b>Every number traces to its source:</b> Amadeus Altéa (flights and passengers), baggage tracing, Salesforce cases, Enrich.</li>
+<li><b>Access by role:</b> managers see totals and owners; passenger details are masked (PDPA).</li>
+</ul></div>
 </section>
 <p class="foot">Concept prototype for the MAG Airline Business &amp; Customer Excellence challenge. Flights, names, times, points and counts are sample data; this is not a Malaysia Airlines service.</p>
 </div>
@@ -504,10 +551,58 @@ if(d.v)h+=voucherCard('d-voucher',d.v);
 if(d.hotel)h+=voucherCard('d-hotel',d.hotel);
 $('dash').innerHTML=h+'</div>';
 }
-const VIEWS=['passenger','ops'];
-function show(v){if(!VIEWS.includes(v))v='passenger';document.querySelectorAll('.view').forEach(x=>{x.hidden=x.id!=='v-'+v});document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v))}
+const WK=['W1','W2','W3','W4','W5','W6','W7','W8','W9','W10','W11','W12'];
+const PRO=[null,null,null,null,38,47,55,61,66,70,72,74];
+const CPK=[96,94,98,95,88,80,74,70,66,63,61,58];
+const BASE_CPK=(96+94+98+95)/4;
+const WIN={pilot:[4,11],w4:[8,11]};
+const avg=(a,[i,j])=>{const x=a.slice(i,j+1).filter(v=>v!=null);return x.reduce((p,c)=>p+c,0)/x.length};
+const SL={ok:'On track',risk:'At risk',bad:'Behind'};
+let period='pilot';
+const OWN=[['Disruption Recovery Desk',214,6,'9 h',94],['Baggage Services',88,11,'31 h',81],['Refunds (Finance Ops)',142,19,'4.5 days',76],['Contact Centre',63,2,'3 h',97],['Duty Managers (escalations)',17,1,'6 h',92]];
+const TIX=[['PT-0012','Bag transfer misses, KUL T1','Airport & Baggage Services','Verifying, week 3 of 4','−46%','risk'],['PT-0007','Refunds taking over 14 days','Finance Ops','Verified fixed','−58%','ok'],['PT-0009','Technical delays, A330 fleet','Engineering','Fix in progress, due 15 Jan','–','risk'],['PT-0014','Crew connection delays','Crew Planning','Overdue 6 days, escalated to COO','–','bad']];
+function renderKpiDash(){
+const w=WIN[period],P=period==='pilot';
+const pro=Math.round(avg(PRO,w)),chg=Math.round((avg(CPK,w)/BASE_CPK-1)*100),bud=Math.round(st.budget/CAP*100);
+const T2=[
+['Proactive recovery rate',pro+'%','Target ≥ 70%',pro>=70?'ok':'risk'],
+['Median time to first contact',P?'9 min':'6 min','Target ≤ 60 min','ok'],
+['Cases closed with customer confirmation',P?'77%':'82%','Target ≥ 80%',P?'risk':'ok'],
+['Cases resolved by the deadline shown',P?'85%':'87%','Target ≥ 90%','risk'],
+['Complaints per 1,000 disrupted passengers',(chg>0?'+':'−')+Math.abs(chg)+'%','vs pre-pilot average · target −30%',chg<=-30?'ok':'risk'],
+['CAAM escalations per million passengers',P?'34':'31','Pre-pilot 42 · target: falling','ok'],
+['Rebooking rate, recovered vs not','68% vs 59%','Target: recovered group higher','ok'],
+['Recovery budget used this month',bud+'%',fmt(st.budget)+' of '+fmt(CAP)+' pts · live',bud<80?'ok':'risk'],
+['Passengers contacted proactively',fmt(18420+st.contacted),'Pilot to date · live','ok'],
+['Duplicate cases merged',fmt(1240+st.merged),'One case per passenger · live','ok']];
+$('ktiles').innerHTML=T2.map(([n,v,g,c])=>`<div class="ktile"><span class="kn">${n}</span><span class="kv">${v}</span><span class="stt2 ${c}">${SL[c]}</span><span class="kg">${g}</span></div>`).join('');
+$('owners').innerHTML=OWN.map(([o,a,b,c,d])=>{const k=d>=90?'ok':d>=80?'risk':'bad';return `<tr><td data-l="Owner">${o}</td><td class="num" data-l="Open">${a}</td><td class="num" data-l="Overdue">${b}</td><td class="num" data-l="Median time to close">${c}</td><td class="num" data-l="Deadlines met">${d}% <span class="stt2 ${k}">${SL[k]}</span></td></tr>`}).join('');
+$('tickets').innerHTML=TIX.map(([i,r,o,t,c,k])=>`<tr><td class="id" data-l="Ticket">${i}</td><td data-l="Root cause">${r}</td><td data-l="Owner">${o}</td><td data-l="Status"><span class="stt2 ${k}">${t}</span></td><td class="num" data-l="Cases since fix">${c}</td></tr>`).join('');
+document.querySelectorAll('.segb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===period));
+drawC1();drawC2();
+}
+const frame=(svg,maxV,fmtV,ticks)=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return null;const m={l:44,r:52,t:18,b:28};const iw=W-m.l-m.r,ih=H-m.t-m.b;const n=WK.length;const bw=iw/n;const x=i=>m.l+bw*(i+.5),y=v=>m.t+ih-(v/maxV)*ih;
+const w=WIN[period];let g=`<rect x="${m.l+bw*w[0]}" y="${m.t}" width="${bw*(w[1]-w[0]+1)}" height="${ih}" fill="var(--bluebg)"/>`;
+ticks.forEach(v=>{g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="${m.l-8}" y="${y(v)+4}" text-anchor="end" class="ax">${fmtV(v)}</text>`});
+WK.forEach((k,i)=>{if(W<520&&i%2)return;g+=`<text x="${x(i)}" y="${H-8}" text-anchor="middle" class="ax">${k}</text>`});
+return {W,H,m,iw,ih,bw,x,y,g}};
+function drawC1(){const svg=$('c1');const f=frame(svg,100,v=>v+'%',[0,25,50,75,100]);if(!f)return;let {g,x,y,W,m}=f;
+g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(70)}" y2="${y(70)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${m.l+8}" y="${y(70)-8}" class="ax">Target 70%</text>`;
+const pts=PRO.map((v,i)=>v==null?null:[x(i),y(v)]).filter(Boolean);
+g+=`<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>`;
+g+=pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="4" fill="var(--blue)"/>`).join('');
+const L=pts[pts.length-1];g+=`<text x="${L[0]+8}" y="${L[1]+4}" class="vl">74%</text>`;
+svg.innerHTML=g}
+function drawC2(){const svg=$('c2');const f=frame(svg,120,v=>v,[0,40,80,120]);if(!f)return;let {g,x,y,bw,m,W}=f;
+CPK.forEach((v,i)=>{const bwi=Math.max(4,bw*.62);g+=`<rect x="${x(i)-bwi/2}" y="${y(v)}" width="${bwi}" height="${y(0)-y(v)}" rx="3" fill="${PRO[i]==null?'var(--line)':'var(--blue)'}"/>`});
+g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y(BASE_CPK)}" y2="${y(BASE_CPK)}" stroke="var(--ink)" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${W-m.r+6}" y="${y(BASE_CPK)+4}" class="ax">Before</text>`;
+g+=`<text x="${x(11)}" y="${y(58)-8}" text-anchor="middle" class="vl">58</text>`;
+svg.innerHTML=g}
+const kro=typeof ResizeObserver==='function'?new ResizeObserver(()=>{drawC1();drawC2()}):null;
+const VIEWS=['passenger','ops','kpi'];
+function show(v){if(!VIEWS.includes(v))v='passenger';document.querySelectorAll('.view').forEach(x=>{x.hidden=x.id!=='v-'+v});document.querySelectorAll('.tab').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));$('chips').hidden=v==='kpi'}
 function openCard(t){if(location.hash!=='#passenger')location.hash='passenger';show('passenger');const el=$('d-'+t)||$('d-case');if(!el)return;el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');el.scrollIntoView({behavior:RM?'auto':'smooth',block:'nearest'})}
-function all(){renderChips();renderKpi();renderBoard();renderSteps();renderTiers();renderPhone();renderCases();renderFix();renderLog();renderDash()}
+function all(){renderChips();renderKpi();renderBoard();renderSteps();renderTiers();renderPhone();renderCases();renderFix();renderLog();renderDash();renderKpiDash()}
 
 function clear(){timers.forEach(clearTimeout);timers=[]}
 function select(i){clear();st.sc=i;st.step=-1;st.stage=0;st.reopen=false;st.chat=[];st.min=4;st.busy=false;st.reason='0';st.stamp=[];st.extra=0;st.lang=SC[i].p.lang;all()}
@@ -541,6 +636,7 @@ const c=e.target.closest('.chip');if(c){select(+c.dataset.i);return}
 const l=e.target.closest('.lang');if(l){st.lang=l.dataset.l;renderPhone();return}
 const q=e.target.closest('[data-q]');if(q){reply(q.dataset.q);return}
 const dk=e.target.closest('[data-dash]');if(dk){openCard(dk.dataset.dash);return}
+const sg=e.target.closest('.segb');if(sg){period=sg.dataset.p;renderKpiDash();return}
 const tb=e.target.closest('.tab');if(tb){location.hash=tb.dataset.v;show(tb.dataset.v);return}
 });
 $('go').onclick=()=>run(false);
@@ -554,6 +650,7 @@ st=fresh();
 select(0);
 run(true);
 show(location.hash.slice(1));
+if(kro){kro.observe($('c1'));kro.observe($('c2'))}
 }
 </script>
 </body>
